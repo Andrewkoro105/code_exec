@@ -8,3 +8,5 @@ pub mod run;
 pub mod run_script;
 pub mod set_init_script;
 pub mod values;
+#[cfg(feature = "rhai_runner")]
+pub mod rhai_runner;

@@ -141,19 +141,17 @@ impl RunScript for Podman {
         data: std::collections::HashMap<String, serde_json::Value>,
     ) -> Result<crate::values::Values, Self::Error> {
         let mut from_sys = self.from_sys.clone_conf();
-        if from_sys.get_runner().is_none() {
-            from_sys.set_runner(
-                self.podman_core
-                    .run(
-                        &self.dir,
-                        self.docker_file.clone(),
-                        self.name.clone(),
-                        self.from_sys.base_command.clone(),
-                    )
-                    .await
-                    .map_err(Self::Error::Io)?,
-            );
-        }
+        from_sys.set_runner(
+            self.podman_core
+                .run(
+                    &self.dir,
+                    self.docker_file.clone(),
+                    self.name.clone(),
+                    self.from_sys.base_command.clone(),
+                )
+                .await
+                .map_err(Self::Error::Io)?,
+        );
 
         from_sys
             .run(script, data)

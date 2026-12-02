@@ -22,10 +22,12 @@ tokio-util = { version = "0.7.19", features = ["io"] }
 async-compression = { version = "0.4.48", features = ["tokio", "gzip"] }
 tokio-tar = "0.3.1"
 sugar = "0.2.0"
+rhai = {version = "1.27.0", features = ["serde"], optional = true}
 #pty-process = { version = "0.5.3", features = ["async"] }
 
 [features]
 default = []
 from_sys = []
 podman = ["from_sys"]
+rhai_runner = ["dep:rhai"]
 
