@@ -23,7 +23,7 @@ impl PodmanCore {
         }
         let tmpdir_env = fs::canonicalize(&tmpdir_env).await?;
         let mut build = Command::new(&self.path)
-            .args(&[
+            .args([
                 OsStr::new("--root"),
                 dir.join("root").as_os_str(),
                 OsStr::new("--runroot"),
@@ -66,14 +66,18 @@ impl PodmanCore {
         if !output.status.success() {
             Err(std::io::Error::new(
                 std::io::ErrorKind::InvalidInput,
-                format!("out: {}; err: {}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr)),
+                format!(
+                    "out: {}; err: {}",
+                    String::from_utf8_lossy(&output.stdout),
+                    String::from_utf8_lossy(&output.stderr)
+                ),
             ))?;
         }
 
         info!("run {name}");
         Runner::from_command(
             Command::new(&self.path)
-                .args(&[
+                .args([
                     OsStr::new("--root"),
                     dir.join("root").as_os_str(),
                     OsStr::new("--runroot"),

@@ -3,7 +3,12 @@ mod podman_core;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    clean::Clean, from_sys::{FromSys, FromSysError}, load::Load, podman::podman_core::{PodmanCore, Version}, run::Run, run_script::RunScript
+    clean::Clean,
+    from_sys::{FromSys, FromSysError},
+    load::Load,
+    podman::podman_core::{PodmanCore, Version},
+    run::Run,
+    run_script::RunScript,
 };
 use std::path::PathBuf;
 
@@ -12,7 +17,7 @@ pub enum Error {
     Io(std::io::Error),
     Json(serde_json::Error),
     PodmanCore(Box<dyn std::error::Error>),
-    FromSys(FromSysError)
+    FromSys(FromSysError),
 }
 
 pub struct PodmanBuilder {
@@ -71,7 +76,7 @@ impl Load for PodmanBuilder {
         Ok((
             Self::Target {
                 from_sys: self.from_sys.clone_conf(),
-                podman_core: podman_core,
+                podman_core,
                 docker_file: self.docker_file.clone(),
                 dir: self.dir.clone(),
                 name: self.name.clone(),
@@ -86,7 +91,7 @@ impl Load for PodmanBuilder {
             .map_err(Self::Error::PodmanCore)?;
         Ok(Self::Target {
             from_sys: self.from_sys.clone_conf(),
-            podman_core: podman_core,
+            podman_core,
             docker_file: self.docker_file.clone(),
             dir: self.dir.clone(),
             name: self.name.clone(),
@@ -118,7 +123,10 @@ impl Run for Podman {
             );
         }
 
-        self.from_sys.run(script, data).await.map_err(Self::Error::FromSys)
+        self.from_sys
+            .run(script, data)
+            .await
+            .map_err(Self::Error::FromSys)
     }
 }
 
@@ -147,7 +155,10 @@ impl RunScript for Podman {
             );
         }
 
-        from_sys.run(script, data).await.map_err(Self::Error::FromSys)
+        from_sys
+            .run(script, data)
+            .await
+            .map_err(Self::Error::FromSys)
     }
 }
 
@@ -206,17 +217,12 @@ mod test {
 
         octave
             .run(
-                "input_data.test_value = input_data.test_value * 2"
-                    .to_string()
-                    .into(),
+                "input_data.test_value = input_data.test_value * 2".to_string(),
                 data,
             )
             .await?;
         let result = octave
-            .run(
-                "input_data.test_value + 2".to_string().into(),
-                HashMap::new(),
-            )
+            .run("input_data.test_value + 2".to_string(), HashMap::new())
             .await?
             .get_result()
             .as_u64()

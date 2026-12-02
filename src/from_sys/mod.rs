@@ -197,7 +197,7 @@ impl FromSys {
                 && out.is_char_boundary(slice_end)
             {
                 Ok(Values::new(
-                    serde_json::from_slice(out[slice_start..slice_end].as_bytes()).unwrap(),
+                    serde_json::from_slice(&out.as_bytes()[slice_start..slice_end]).unwrap(),
                     self.get_result_name(),
                 ))
             } else {

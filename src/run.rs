@@ -8,7 +8,7 @@ use std::collections::HashMap;
 pub trait Run {
     type Script;
     type Error;
-    
+
     /// Runs a script on the current system, changing its state
     /// # Arguments
     /// - `script` — the script to run

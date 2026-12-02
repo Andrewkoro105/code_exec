@@ -57,9 +57,9 @@ impl PodmanCore {
             debug!("download {url}");
 
             let response = reqwest::get(url).await?;
-            let stream = response.bytes_stream().map(|result| {
-                result.map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))
-            });
+            let stream = response
+                .bytes_stream()
+                .map(|result| result.map_err(std::io::Error::other));
             let reader = StreamReader::new(stream);
             let buf_reader = tokio::io::BufReader::new(reader);
             let decompressor = GzipDecoder::new(buf_reader);
@@ -76,6 +76,7 @@ impl PodmanCore {
             File::options()
                 .write(true)
                 .create(true)
+                .truncate(true)
                 .open(&conf_path)
                 .await?
                 .write_all(
@@ -95,6 +96,7 @@ crun = [{crun_path:?}]
             File::options()
                 .write(true)
                 .create(true)
+                .truncate(true)
                 .open(&policy_path)
                 .await?
                 .write_all(
@@ -163,7 +165,7 @@ mod test {
 
     #[tokio::test]
     async fn get_last_podman() {
-        let podman = PodmanCore::get(&Path::new("./tmp/test/"), Version::Last)
+        let podman = PodmanCore::get(Path::new("./tmp/test/"), Version::Last)
             .await
             .unwrap();
         assert!(podman.path.exists());

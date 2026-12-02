@@ -18,4 +18,3 @@ pub trait RunScript {
         data: HashMap<String, JsonValue>,
     ) -> impl Future<Output = Result<Values, Self::Error>>;
 }
-

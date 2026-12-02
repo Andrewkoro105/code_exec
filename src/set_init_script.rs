@@ -12,5 +12,9 @@ pub trait SetInitScript {
     /// # Arguments
     /// - `script` - a script to restore the system to its initial state
     /// - `data` - parameters passed to the script
-    fn set_init_script(&mut self, script: Self::Script, data: HashMap<String, JsonValue>) -> Result<(), Self::Error>;
+    fn set_init_script(
+        &mut self,
+        script: Self::Script,
+        data: HashMap<String, JsonValue>,
+    ) -> Result<(), Self::Error>;
 }

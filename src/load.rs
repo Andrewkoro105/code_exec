@@ -21,6 +21,7 @@ where
     /// It provides access to the latest version of the system for this platform and returns data for subsequent system playback on any supported device.
     fn create(&self) -> impl Future<Output = Result<(Self::Target, Self::LockData), Self::Error>>;
 
+    #[allow(clippy::wrong_self_convention)]
     /// Provides access to the system described.
     fn from_lock_data(
         &self,
@@ -51,6 +52,7 @@ where
                         serde_json::to_writer_pretty(
                             OpenOptions::new()
                                 .create(true)
+                                .truncate(true)
                                 .write(true)
                                 .open(lock_data_path)
                                 .map_err(Into::<Self::Error>::into)?,
@@ -59,7 +61,7 @@ where
                         .map_err(Into::<Self::Error>::into)?;
                         Ok(result)
                     }
-                    Err(err) => Err(err.into()),
+                    Err(err) => Err(err),
                 }
             }
         }

@@ -1,6 +1,4 @@
-use crate::from_sys::{
-    FromSys,
-};
+use crate::from_sys::FromSys;
 
 pub struct MatLabLikeBuilder {
     pub target: String,
@@ -84,7 +82,7 @@ mod test {
             target: "octave".into(),
         }
         .build()
-        .run_script("input_data.test_value ^ 2".to_string().into(), data)
+        .run_script("input_data.test_value ^ 2".to_string(), data)
         .await
         .unwrap()
         .get_result()
@@ -94,7 +92,6 @@ mod test {
         assert_eq!(script_result, 1764);
     }
 
-    
     #[tokio::test]
     async fn init_run_script() -> Result<(), FromSysError> {
         let mut data = HashMap::new();
@@ -108,17 +105,12 @@ mod test {
         }
         .build();
         octave.set_init_script(
-            "input_data.test_value = input_data.test_value ^ 2"
-                .to_string()
-                .into(),
+            "input_data.test_value = input_data.test_value ^ 2".to_string(),
             data,
         )?;
 
         let result = octave
-            .run_script(
-                "input_data.test_value + 2".to_string().into(),
-                HashMap::new(),
-            )
+            .run_script("input_data.test_value + 2".to_string(), HashMap::new())
             .await
             .unwrap()
             .get_result()
@@ -127,10 +119,7 @@ mod test {
         assert_eq!(result, 42u64.pow(2) + 2);
 
         let result = octave
-            .run_script(
-                "input_data.test_value * 2".to_string().into(),
-                HashMap::new(),
-            )
+            .run_script("input_data.test_value * 2".to_string(), HashMap::new())
             .await
             .unwrap()
             .get_result()
@@ -140,7 +129,6 @@ mod test {
         Ok(())
     }
 
-    
     #[tokio::test]
     async fn run() -> Result<(), FromSysError> {
         let mut data = HashMap::new();
@@ -153,17 +141,15 @@ mod test {
             target: "octave".into(),
         }
         .build();
-        octave.run(
-            "input_data.test_value = input_data.test_value * 2"
-                .to_string()
-                .into(),
-            data,
-        ).await?;
-        let result = octave
+        octave
             .run(
-                "input_data.test_value + 2".to_string().into(),
-                HashMap::new(),
-            ).await?
+                "input_data.test_value = input_data.test_value * 2".to_string(),
+                data,
+            )
+            .await?;
+        let result = octave
+            .run("input_data.test_value + 2".to_string(), HashMap::new())
+            .await?
             .get_result()
             .as_u64()
             .unwrap();
@@ -172,7 +158,6 @@ mod test {
         Ok(())
     }
 
-    
     #[tokio::test]
     async fn init_run() -> Result<(), FromSysError> {
         let mut data = HashMap::new();
@@ -186,22 +171,18 @@ mod test {
         }
         .build();
         octave.set_init_script(
-            "input_data.test_value = input_data.test_value ^ 2"
-                .to_string()
-                .into(),
+            "input_data.test_value = input_data.test_value ^ 2".to_string(),
             data,
         )?;
-        octave.run(
-            "input_data.test_value = input_data.test_value * 2"
-                .to_string()
-                .into(),
-            HashMap::new(),
-        ).await?;
-        let result = octave
+        octave
             .run(
-                "input_data.test_value + 2".to_string().into(),
+                "input_data.test_value = input_data.test_value * 2".to_string(),
                 HashMap::new(),
-            ).await?
+            )
+            .await?;
+        let result = octave
+            .run("input_data.test_value + 2".to_string(), HashMap::new())
+            .await?
             .get_result()
             .as_u64()
             .unwrap();
@@ -209,10 +190,8 @@ mod test {
 
         octave.clean().await?;
         let result = octave
-            .run(
-                "input_data.test_value + 2".to_string().into(),
-                HashMap::new(),
-            ).await?
+            .run("input_data.test_value + 2".to_string(), HashMap::new())
+            .await?
             .get_result()
             .as_u64()
             .unwrap();
@@ -221,22 +200,25 @@ mod test {
         Ok(())
     }
 
-    
     #[tokio::test]
     async fn error() {
         let script_result = MatLabLikeBuilder {
             target: "octave".into(),
         }
         .build()
-        .run_script(
-            "input_data.test_value ^ 2".to_string().into(),
-            HashMap::new(),
-        )
+        .run_script("input_data.test_value ^ 2".to_string(), HashMap::new())
         .await;
 
         match script_result {
-            Err(FromSysError::Runner(runner::Error::ExitStatus(_, err))) => {assert_eq!(err, "error: 'input_data' undefined near line 1, column 27\n")},
-            _ => panic!("{script_result:?} != Err(FromSysError::Runner(runner::Error::ExitStatus(_, _)))")
+            Err(FromSysError::Runner(runner::Error::ExitStatus(_, err))) => {
+                assert_eq!(
+                    err,
+                    "error: 'input_data' undefined near line 1, column 27\n"
+                )
+            }
+            _ => panic!(
+                "{script_result:?} != Err(FromSysError::Runner(runner::Error::ExitStatus(_, _)))"
+            ),
         }
     }
 }
