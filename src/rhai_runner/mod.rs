@@ -4,7 +4,7 @@ use sugar::hashmap;
 
 #[derive(Default)]
 pub struct RhaiRunner {
-    engine: rhai::Engine,
+    pub engine: rhai::Engine,
 }
 
 impl RunScript for RhaiRunner {
