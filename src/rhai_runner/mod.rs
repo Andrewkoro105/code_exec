@@ -3,7 +3,9 @@ use rhai::EvalAltResult;
 use sugar::hashmap;
 
 #[derive(Default)]
-pub struct RhaiRunner {}
+pub struct RhaiRunner {
+    engine: rhai::Engine,
+}
 
 impl RunScript for RhaiRunner {
     type Script = String;
@@ -15,8 +17,7 @@ impl RunScript for RhaiRunner {
         script: Self::Script,
         data: std::collections::HashMap<String, serde_json::Value>,
     ) -> Result<Values, Self::Error> {
-        let engine = rhai::Engine::new();
-        let result: serde_json::Value = rhai::serde::from_dynamic(&engine.eval_with_scope(
+        let result: serde_json::Value = rhai::serde::from_dynamic(&self.engine.eval_with_scope(
             &mut rhai::Scope::from_iter([(
                 "input_data".to_owned(),
                 rhai::serde::to_dynamic(data)?,
