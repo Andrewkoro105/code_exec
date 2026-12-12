@@ -1,6 +1,5 @@
 {
   "rust-analyzer.cargo.features": [
-    "podman",
-    "rhai_runner",
+    "all"
   ]
 }

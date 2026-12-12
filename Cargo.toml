@@ -23,6 +23,7 @@ async-compression = { version = "0.4.48", features = ["tokio", "gzip"] }
 tokio-tar = "0.3.1"
 sugar = "0.2.0"
 rhai = {version = "1.27.0", features = ["serde"], optional = true}
+anyhow = {version = "1.0.105", optional = true}
 #pty-process = { version = "0.5.3", features = ["async"] }
 
 [features]
@@ -30,4 +31,15 @@ default = []
 from_sys = []
 podman = ["from_sys"]
 rhai_runner = ["dep:rhai"]
-
+anyhow_runner = ["dep:anyhow"]
+from_string_runner = []
+try_from_string_runner = []
+all = [
+    "default",
+    "from_sys",
+    "podman",
+    "rhai_runner",
+    "anyhow_runner",
+    "from_string_runner",
+    "try_from_string_runner"
+]
