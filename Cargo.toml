@@ -1,6 +1,6 @@
 [package]
 name = "code_exec"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 authors = ["Andrewkoro105"]
 license = "MIT"
