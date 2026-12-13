@@ -6,6 +6,7 @@ pub mod load;
 pub mod podman;
 pub mod run;
 pub mod run_script;
+pub mod boxed_run_script;
 pub mod set_init_script;
 pub mod values;
 #[cfg(feature = "rhai_runner")]

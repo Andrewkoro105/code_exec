@@ -22,7 +22,7 @@ tokio-util = { version = "0.7.19", features = ["io"] }
 async-compression = { version = "0.4.48", features = ["tokio", "gzip"] }
 tokio-tar = "0.3.1"
 sugar = "0.2.0"
-rhai = {version = "1.27.0", features = ["serde"], optional = true}
+rhai = {version = "1.27.0", features = ["serde", "sync"], optional = true}
 anyhow = {version = "1.0.105", optional = true}
 #pty-process = { version = "0.5.3", features = ["async"] }
 

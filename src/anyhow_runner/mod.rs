@@ -1,8 +1,8 @@
 use crate::run_script::RunScript;
 
-pub struct AnyhowRummer<T>(pub T);
+pub struct AnyhowRunner<T>(pub T);
 
-impl<T, S, E> RunScript for AnyhowRummer<T>
+impl<T, S, E> RunScript for AnyhowRunner<T>
 where
     T: RunScript<Script = S, Error = E>,
     E: std::error::Error + Send + Sync + 'static,
